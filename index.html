@@ -1,1 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our Class Story | TSM DUA 027</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#f4f0eb;color:#292522;font-family:Georgia,serif}
+header{padding:17px 6%;display:flex;justify-content:space-between;align-items:center;background:#f4f0eb;position:sticky;top:0;z-index:10;border-bottom:1px solid #ddd4ca}
+.logo{font-size:17px;letter-spacing:2px}
+nav{display:flex;gap:14px;flex-wrap:wrap}
+nav a{font:11px Arial;color:#62584f;text-decoration:none}
+.hero{min-height:78vh;display:grid;place-items:center;text-align:center;padding:35px 20px;background:linear-gradient(#211c1c66,#211c1c99),url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1400') center/cover;color:white}
+.hero small{letter-spacing:5px;color:#e7d0b2}
+.hero h1{font-size:clamp(45px,10vw,85px);line-height:1.05;margin:20px 0}
+.hero p{font:13px Arial;letter-spacing:1px}
+.btn{display:inline-block;padding:12px 22px;background:#9c8064;color:white;text-decoration:none;border:0;border-radius:3px;margin:15px 4px;cursor:pointer}
+section{padding:65px 7%;max-width:1150px;margin:auto}
+.heading{text-align:center;margin-bottom:30px}
+.heading small{font:11px Arial;letter-spacing:4px;color:#9c8064}
+.heading h2{font-size:32px;margin-top:10px;font-weight:normal}
+.about{max-width:700px;margin:auto;text-align:center;line-height:2;color:#71675e}
+.gallery,.members{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:15px}
+.card{background:#fffdfa;padding:10px;box-shadow:0 5px 20px #6e554011}
+.gallery img{width:100%;height:180px;object-fit:cover}
+.gallery p{font-size:13px;text-align:center;padding:10px}
+.member{text-align:center;padding:18px 8px}
+.member img{width:90px;height:90px;object-fit:cover;border-radius:50%;border:3px solid #d8c5af}
+.member h3{font-size:14px;margin-top:10px}
+.member p{font:11px Arial;color:#88796b}
+input,textarea{width:100%;padding:13px;margin:7px 0;border:1px solid #ddd0c2;background:#fffdfa;color:#292522}
+textarea{height:100px}
+.message{padding:15px;background:#fffdfa;margin:12px 0;border-left:3px solid #a58b70}
+#countdown{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.time{background:#fffdfa;padding:15px;min-width:65px;text-align:center}
+.time b{display:block;font:25px Arial;color:#9c8064}
+.video{width:100%;aspect-ratio:16/9;border:0}
+.admin{display:none;background:#fffdfa;padding:20px;margin-top:15px}
+footer{text-align:center;padding:30px;background:#292522;color:#ddd0c2;font:12px Arial}
+</style>
+</head>
+<body>
 
+<header>
+<div class="logo">OUR STORY.</div>
+<nav>
+<a href="#about">ABOUT</a>
+<a href="#gallery">GALLERY</a>
+<a href="#members">MEMBERS</a>
+<a href="#messages">MESSAGES</a>
+</nav>
+</header>
+
+<div class="hero">
+<div>
+<small>SMK MUHAMMADIYAH SAMPANG</small>
+<h1>Our Class<br>Story.</h1>
+<p>TSM DUA 027 • CLASS MEMORIES</p>
+<a href="#gallery" class="btn">EXPLORE MEMORIES</a>
+</div>
+</div>
+
+<section id="about">
+<div class="heading"><small>OUR BEGINNING</small><h2>A Little Story</h2></div>
+<p class="about">Kita pernah menjadi orang asing, kemudian dipertemukan dalam satu ruang bernama kelas. Ada tawa, cerita, perjuangan, dan kenangan yang tidak akan terulang. Terima kasih telah menjadi bagian dari perjalanan ini.</p>
+</section>
+
+<section>
+<div class="heading"><small>THE NEXT CHAPTER</small><h2>Graduation Countdown</h2></div>
+<div id="countdown">
+<div class="time"><b id="d">0</b>Hari</div>
+<div class="time"><b id="h">0</b>Jam</div>
+<div class="time"><b id="m">0</b>Menit</div>
+<div class="time"><b id="s">0</b>Detik</div>
+</div>
+<p class="about" style="margin-top:15px">Target sementara: 1 Mei 2027.</p>
+</section>
+
+<section id="gallery">
+<div class="heading"><small>CAPTURED MOMENTS</small><h2>Our Gallery</h2></div>
+<div class="gallery" id="galleryList"></div>
+</section>
+
+<section id="members">
+<div class="heading"><small>THE PEOPLE</small><h2>Our Members</h2></div>
+<div class="members" id="memberList"></div>
+</section>
+
+<section>
+<div class="heading"><small>THE FILM</small><h2>Our Memories Video</h2></div>
+<div id="videoArea" class="about">Belum ada video kenangan.</div>
+</section>
+
+<section id="messages">
+<div class="heading"><small>LEAVE A NOTE</small><h2>Messages & Memories</h2></div>
+<form id="form">
+<input id="name" placeholder="Nama kamu" required>
+<textarea id="msg" placeholder="Tulis kesan dan pesan..." required></textarea>
+<button class="btn">KIRIM PESAN</button>
+</form>
+<div id="messageList"></div>
+</section>
+
+<section>
+<div class="heading"><small>PRIVATE AREA</small><h2>Admin Panel</h2></div>
+<center>
+<button class="btn" onclick="login()">LOGIN ADMIN</button>
+<button class="btn" onclick="toggleMusic()">♫ MUSIC</button>
+</center>
+<div class="admin" id="panel">
+<h3>Tambah foto</h3>
+<input type="file" id="photo" accept="image/*">
+<input id="caption" placeholder="Keterangan foto">
+<button class="btn" onclick="addPhoto()">UPLOAD</button>
+<hr>
+<h3>Tambah anggota</h3>
+<input id="student" placeholder="Nama anggota">
+<input type="file" id="studentImg" accept="image/*">
+<button class="btn" onclick="addStudent()">TAMBAH</button>
+<hr>
+<h3>Video YouTube</h3>
+<input id="videoID" placeholder="ID video YouTube">
+<button class="btn" onclick="saveVideo()">SIMPAN</button>
+<hr>
+<h3>Tanggal kelulusan</h3>
+<input type="date" id="date">
+<button class="btn" onclick="saveDate()">SIMPAN</button>
+<hr>
+<h3>Musik</h3>
+<input type="file" id="musicFile" accept="audio/*">
+<button class="btn" onclick="addMusic()">PILIH MUSIK</button>
+<hr>
+<button class="btn" onclick="backup()">BACKUP DATA</button>
+<button class="btn" onclick="logout()">LOGOUT</button>
+</div>
+</section>
+
+<audio id="audio" loop></audio>
+
+<footer>
+<p>OUR CLASS STORY • TSM DUA 027</p>
+<p>SMK MUHAMMADIYAH SAMPANG</p>
+<p>Made with memories and love.</p>
+</footer>
+
+<script>
+const KEY="ourstory_tsm027";
+const PASS="tsmdua027";
+let data=JSON.parse(localStorage.getItem(KEY)||'{"photos":[],"students":[],"messages":[],"date":"2027-05-01","video":""}');
+let admin=false;
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem(KEY,JSON.stringify(data))}
+function safe(t){return String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function render(){
+$("galleryList").innerHTML=data.photos.map((p,i)=>`<div class="card"><img src="${p.src}"><p>${safe(p.caption)} ${admin?`<button onclick="removePhoto(${i})">Hapus</button>`:""}</p></div>`).join("")||"<p>Galeri masih kosong.</p>";
+$("memberList").innerHTML=data.students.map((s,i)=>`<div class="card member"><img src="${s.src||'https://placehold.co/100'}"><h3>${safe(s.name)}</h3>${admin?`<button onclick="removeStudent(${i})">Hapus</button>`:""}</div>`).join("")||"<p>Anggota belum ditambahkan.</p>";
+$("messageList").innerHTML=data.messages.map(x=>`<div class="message"><b>${safe(x.name)}</b><p>${safe(x.msg)}</p></div>`).join("");
+$("date").value=data.date;
+$("videoArea").innerHTML=data.video?`<iframe class="video" src="https://www.youtube.com/embed/${encodeURIComponent(data.video)}" allowfullscreen></iframe>`:"Belum ada video kenangan.";
+}
+$("form").onsubmit=e=>{e.preventDefault();data.messages.unshift({name:$("name").value,msg:$("msg").value});save();render();e.target.reset()};
+function login(){if(prompt("Password admin:")===PASS){admin=true;$("panel").style.display="block";render();alert("Login berhasil")}else alert("Password salah")}
+function logout(){admin=false;$("panel").style.display="none";render()}
+function image(file,callback){
+if(!file)return alert("Pilih foto dahulu");
+if(file.size>2*1024*1024)return alert("Foto maksimal 2 MB");
+let r=new FileReader();r.onload=()=>callback(r.result);r.readAsDataURL(file)
+}
+function addPhoto(){image($("photo").files[0],src=>{data.photos.push({src,caption:$("caption").value||"Kenangan"});save();render();alert("Foto ditambahkan")})}
+function addStudent(){
+let name=$("student").value.trim();if(!name)return alert("Isi nama anggota");
+let f=$("studentImg").files[0];
+if(f)image(f,src=>{data.students.push({name,src});save();render()});
+else{data.students.push({name,src:""});save();render()}
+}
+function removePhoto(i){if(confirm("Hapus foto?")){data.photos.splice(i,1);save();render()}}
+function removeStudent(i){if(confirm("Hapus anggota?")){data.students.splice(i,1);save();render()}}
+function saveVideo(){data.video=$("videoID").value.trim().replace("https://youtu.be/","").replace("https://www.youtube.com/watch?v=","");save();render()}
+function saveDate(){data.date=$("date").value;save();alert("Tanggal tersimpan")}
+function addMusic(){
+let f=$("musicFile").files[0];if(!f)return alert("Pilih musik");
+if(f.size>5*1024*1024)return alert("Maksimal 5 MB");
+$("audio").src=URL.createObjectURL(f);$("audio").play().catch(()=>{});
+}
+function toggleMusic(){let a=$("audio");if(!a.src)return alert("Pilih musik di admin dahulu");if(a.paused)a.play();else a.pause()}
+function backup(){
+let b=new Blob([JSON.stringify(data)],{type:"application/json"});
+let a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="backup-tsm027.json";a.click();
+}
+function clock(){
+let t=Math.max(0,new Date(data.date+"T00:00:00").getTime()-Date.now());
+$("d").textContent=Math.floor(t/86400000);
+$("h").textContent=Math.floor(t%86400000/3600000);
+$("m").textContent=Math.floor(t%3600000/60000);
+$("s").textContent=Math.floor(t%60000/1000);
+}
+render();clock();setInterval(clock,1000);
+</script>
+</body>
+</html>
